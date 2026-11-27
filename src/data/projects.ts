@@ -30,6 +30,15 @@ export const TRUEKAPP = {
   casePath: { es: '/es/proyectos/truekapp/', en: '/projects/truekapp/' } satisfies Record<Lang, string>,
 } as const;
 
+export const CONSTELLATION = {
+  url: 'https://github.com/Camiiilotaba/git-constellation',
+  label: 'github.com/Camiiilotaba/git-constellation',
+  marketplaceUrl: 'https://github.com/marketplace/actions/git-constellation',
+  stack: ['PHP', 'TypeScript', 'Playwright', 'GitHub Actions', 'PHPUnit', 'Vitest'],
+  // Rewritten to the profile repository's live SVG in vercel.json (and by the Vite proxy in astro.config.mjs for dev).
+  livePath: '/constellation.svg',
+} as const;
+
 export const VALODEX = {
   url: 'https://valodex-app.vercel.app/',
   label: 'valodex-app.vercel.app',

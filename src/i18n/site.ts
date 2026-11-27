@@ -20,9 +20,19 @@ export interface SiteDict {
     heading: string;
     ownProject: string;
     personalProject: string;
+    openSourceTool: string;
     caseLink: string;
     truekapp: {
       shots: { catalog: Shot; trades: Shot; chat: Shot; assistant: Shot };
+    };
+    constellation: {
+      summary: string;
+      decisions: [string, string, string];
+      status: string;
+      marketplaceLabel: string;
+      codeLabel: string;
+      shot: Shot;
+      decisionsLabel: string;
     };
     valodex: {
       summary: string;
@@ -73,6 +83,7 @@ const es: SiteDict = {
     heading: 'Proyectos',
     ownProject: 'proyecto propio',
     personalProject: 'proyecto personal',
+    openSourceTool: 'herramienta open source',
     caseLink: 'Ver el caso',
     truekapp: {
       shots: {
@@ -93,6 +104,22 @@ const es: SiteDict = {
           caption: 'El asistente busca entre los anuncios publicados y enlaza cada uno.',
         },
       },
+    },
+    constellation: {
+      summary: 'Una GitHub Action que convierte el calendario de contribuciones en una imagen panorámica para el README del perfil.',
+      decisions: [
+        'La imagen se publica en una rama aparte con un solo commit que se reemplaza en cada ejecución, así la rama principal no recibe commits del bot.',
+        'El token solo necesita el permiso read:user. La acción rechaza tokens con acceso a repositorios y el log nunca muestra nombres de repos.',
+        'En el SVG animado cada elemento animado es invisible en reposo, así que donde no hay animación se ve la imagen estática.',
+      ],
+      status: 'v1.0.0, licencia MIT.',
+      marketplaceLabel: 'En el GitHub Marketplace',
+      codeLabel: 'Ver el código',
+      shot: {
+        alt: 'Constelación de contribuciones de Camilo Taba generada con Git Constellation',
+        caption: 'Imagen de mi perfil de GitHub, regenerada cada 6 horas por la acción',
+      },
+      decisionsLabel: 'Tres decisiones',
     },
     valodex: {
       summary: 'Una web para consultar agentes, armas, mapas y estadísticas de jugadores de Valorant.',
@@ -182,6 +209,7 @@ const en: SiteDict = {
     heading: 'Projects',
     ownProject: 'own project',
     personalProject: 'personal project',
+    openSourceTool: 'open-source tool',
     caseLink: 'Read the case study',
     truekapp: {
       shots: {
@@ -202,6 +230,22 @@ const en: SiteDict = {
           caption: 'The assistant searches the published listings and links each one.',
         },
       },
+    },
+    constellation: {
+      summary: 'A GitHub Action that turns the contribution calendar into a panoramic image for the profile README.',
+      decisions: [
+        'The image is published to a separate branch with a single commit replaced on each run, so the main branch gets no bot commits.',
+        'The token only needs the read:user scope. The action rejects tokens with repository access and the log never shows repository names.',
+        'Every animated element of the SVG is invisible at rest, so viewers without animation show the plain image.',
+      ],
+      status: 'v1.0.0, MIT license.',
+      marketplaceLabel: 'On the GitHub Marketplace',
+      codeLabel: 'View the code',
+      shot: {
+        alt: "Camilo Taba's contribution constellation rendered by Git Constellation",
+        caption: 'Image from my GitHub profile, regenerated every 6 hours by the action',
+      },
+      decisionsLabel: 'Three decisions',
     },
     valodex: {
       summary: 'A site for browsing Valorant agents, weapons, maps and player stats.',

@@ -7,6 +7,7 @@ import Header from './Header.astro';
 import Contact from './site/Contact.astro';
 import Experience from './site/Experience.astro';
 import Hero from './site/Hero.astro';
+import ProjectConstellation from './site/ProjectConstellation.astro';
 import ProjectTruekapp from './site/ProjectTruekapp.astro';
 import ProjectValodex from './site/ProjectValodex.astro';
 
@@ -28,6 +29,9 @@ const site = useSite(lang);
         <h2 id="projects-title" class="statement statement-sm">{site.projects.heading}<span class="period">.</span></h2>
       </div>
       <ProjectTruekapp lang={lang} />
+      <div class="mt-20 border-t border-line pt-12 lg:mt-28 lg:pt-16">
+        <ProjectConstellation lang={lang} />
+      </div>
       <div class="mt-20 border-t border-line pt-12 lg:mt-28 lg:pt-16">
         <ProjectValodex lang={lang} />
       </div>

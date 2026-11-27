@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/constellation.svg",
+      "destination": "https://raw.githubusercontent.com/Camiiilotaba/Camiiilotaba/constellation/constellation.svg"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -21,6 +27,10 @@
     {
       "source": "/CamiloTaba-(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, must-revalidate" }]
+    },
+    {
+      "source": "/constellation.svg",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=300" }]
     },
     {
       "source": "/og-image(.*)",

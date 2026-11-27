@@ -43,5 +43,17 @@ export default defineConfig({
       ],
     },
   },
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    // Dev-only stand-in for the `/constellation.svg` rewrite in vercel.json.
+    server: {
+      proxy: {
+        '/constellation.svg': {
+          target: 'https://raw.githubusercontent.com',
+          changeOrigin: true,
+          rewrite: () => '/Camiiilotaba/Camiiilotaba/constellation/constellation.svg',
+        },
+      },
+    },
+  },
 });
